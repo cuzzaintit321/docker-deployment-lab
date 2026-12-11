@@ -4,6 +4,16 @@
 
 A three-service operations checklist application: Nginx → Python API → PostgreSQL. Create a check, list the latest 100 records, and resolve an item. 
 
+## Contents
+
+- [Start](#start)
+- [Architecture and behavior](#architecture-and-behavior)
+- [Verify the running stack](#verify-the-running-stack)
+- [Failure and recovery exercise](#failure-and-recovery-exercise)
+- [Database dump and restore exercise](#database-dump-and-restore-exercise)
+- [Tests and CI](#tests-and-ci)
+- [What this demonstrates](#what-this-demonstrates)
+
 ## Start
 
 Requires Docker Engine or Docker Desktop and Docker Compose v2 with `up --wait` support. Initial startup needs internet access to pull images and install the pinned Python dependency.
