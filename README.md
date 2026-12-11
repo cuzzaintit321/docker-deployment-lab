@@ -1,6 +1,6 @@
 # Docker Deployment Lab
 
-![--docker-deployment-lab project banner](docs/project-banner.webp)
+![docker-deployment-lab project banner](docs/docker-deployment-banner.webp)
 
 A three-service operations checklist application: Nginx → Python API → PostgreSQL. Create a check, list the latest 100 records, and resolve an item. 
 
