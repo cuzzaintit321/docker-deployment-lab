@@ -102,3 +102,9 @@ The GitHub Actions workflow additionally builds the Compose stack, waits for rea
 ## What this demonstrates
 
 Container networking, service health, persistent storage, least-privilege API execution, environment-based configuration, HTTP input validation, reverse proxying, SQL parameters, and an operational recovery runbook. It does not claim production hardening or professional deployment history.
+
+## Commercial Licensing
+
+Original proprietary material is reserved to Jason Paul Edwards. Commercial use, redistribution, resale and white-label licensing require prior written authorization and agreed licensing fees, except where existing licenses, applicable law or GitHub terms permit otherwise. Third-party materials retain their respective licenses.
+
+For pricing and licensing inquiries, visit [jasonpauledwards.com](https://jasonpauledwards.com/). See [LICENSE](LICENSE) for applicable terms.
