@@ -2,6 +2,7 @@ services:
   db:
     image: postgres:16-alpine
     restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
     environment:
       POSTGRES_USER: operations
       POSTGRES_DB: operations
@@ -40,6 +41,7 @@ services:
   nginx:
     image: nginx:alpine
     restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
     ports: ["127.0.0.1:8088:80"]
     volumes:
       - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
