@@ -97,7 +97,7 @@ python3 -m unittest discover -s tests -v
 
 Five HTTP tests run with an in-memory test double, covering create/list/resolve, malformed inputs, size limits, missing routes/items, and liveness versus readiness during a simulated database outage. They do not exercise the PostgreSQL driver, SQL schema, Nginx, or Docker networking.
 
-The GitHub Actions workflow additionally builds the Compose stack, waits for readiness, and runs the real HTTP smoke test. Workflow configuration is included but has not run before publication. Docker is unavailable in the preparation environment; a full end-to-end run remains required. The dependency is pinned, but base images are floating tags, not digest-pinned production builds.
+The GitHub Actions workflow additionally builds the Compose stack, waits for readiness, and runs the real HTTP smoke test. The [Compose integration run](https://github.com/cuzzaintit321/docker-deployment-lab/actions/runs/49401435453) passed against a disposable database. Repeat the smoke test on the intended deployment host. The dependency is pinned, but base images are floating tags, not digest-pinned production builds.
 
 ## What this demonstrates
 

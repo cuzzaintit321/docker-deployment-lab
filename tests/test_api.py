@@ -67,6 +67,11 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(self.request('/api/checks', {'title': '  '})[0], 400)
         self.assertEqual(self.request('/api/checks', {'title': 'a'*161})[0], 400)
 
+    def test_invalid_database_text_and_deep_json(self):
+        for value in ("bad\x00text", "bad\ud800text"):
+            self.assertEqual(self.request('/api/checks', {'title': value})[0], 400)
+        self.assertEqual(self.request('/api/checks', raw=b'['*1500+b']'*1500)[0], 400)
+
     def test_missing_item_and_unknown_route(self):
         self.assertEqual(self.request('/api/checks/42/resolve', {})[0], 404)
         self.assertEqual(self.request('/arbitrary-file')[0], 404)

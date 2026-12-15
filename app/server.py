@@ -39,6 +39,8 @@ class PostgresStore:
 
 def handler_for(store):
     class Handler(BaseHTTPRequestHandler):
+        timeout = 5
+
         def reply(self, status, payload):
             body = json.dumps(payload, default=str).encode()
             self.send_response(status)
@@ -75,16 +77,19 @@ def handler_for(store):
                     self.reply(415, {'error': 'Use application/json'})
                     return
                 raw = self.rfile.read(length)
+                if len(raw) != length:
+                    raise ValueError("Incomplete request")
                 body = json.loads(raw)
                 if not isinstance(body, dict):
                     raise ValueError('Object required')
-            except (ValueError, UnicodeDecodeError, TimeoutError, OSError):
+            except (ValueError, RecursionError, TimeoutError, OSError):
                 self.reply(400, {'error': 'Invalid JSON request'})
                 return
             try:
                 if self.path == '/api/checks':
                     title = body.get('title')
-                    if not isinstance(title, str) or not 1 <= len(title.strip()) <= 160:
+                    if (not isinstance(title, str) or not 1 <= len(title.strip()) <= 160
+                            or "\x00" in title or not all(not 0xD800 <= ord(c) <= 0xDFFF for c in title)):
                         self.reply(400, {'error': 'Title must contain 1–160 characters'})
                         return
                     self.reply(201, store.add(title.strip()))
