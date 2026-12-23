@@ -1,8 +1,22 @@
 # Docker Deployment Lab
 
+[![Automated checks](https://github.com/cuzzaintit321/docker-deployment-lab/actions/workflows/checks.yml/badge.svg)](https://github.com/cuzzaintit321/docker-deployment-lab/actions/workflows/checks.yml)
+
 ![docker-deployment-lab project banner](docs/docker-deployment-banner.webp)
 
 A three-service operations checklist application: Nginx → Python API → PostgreSQL. Create a check, list the latest 100 records, and resolve an item. 
+
+## Engineering overview
+
+A reproducible three-tier infrastructure exercise for proving service readiness, persistent state, and recovery behavior. Treat the smoke check and database restore drill as independent evidence: a reachable reverse proxy alone is not evidence that data survives a restart.
+
+**Source map**
+
+- [`nginx`](nginx) — Reverse proxy.
+- [`app`](app) — Python service.
+- [`init.sql`](init.sql) — Database initialization.
+- [`compose.yaml`](compose.yaml) — Service topology.
+- [`smoke_test.py`](smoke_test.py) — End-to-end check.
 
 ## Contents
 
