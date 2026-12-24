@@ -1,6 +1,6 @@
 # Contributing
 
-For --docker-deployment-lab, discuss proposed changes with the maintainer before submitting a pull request. Keep changes focused, document behavior, run relevant tests and never include credentials or third-party material without permission.
+For docker-deployment-lab, discuss proposed changes with the maintainer before submitting a pull request. Keep changes focused, document behavior, run relevant tests and never include credentials or third-party material without permission.
 
 ## Licensing
 

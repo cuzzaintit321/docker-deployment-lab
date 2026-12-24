@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-For --docker-deployment-lab, report suspected vulnerabilities privately via [jasonpauledwards.com](https://jasonpauledwards.com/) or GitHub private vulnerability reporting if enabled. Include affected versions, reproduction steps, impact and suggested mitigation. Do not post secrets, personal data or exploit details publicly. Test only systems you are authorized to access. Allow reasonable time for investigation before disclosure.
+For docker-deployment-lab, report suspected vulnerabilities privately via [jasonpauledwards.com](https://jasonpauledwards.com/) or GitHub private vulnerability reporting if enabled. Include affected versions, reproduction steps, impact and suggested mitigation. Do not post secrets, personal data or exploit details publicly. Test only systems you are authorized to access. Allow reasonable time for investigation before disclosure.
 
 ## Supported versions
 

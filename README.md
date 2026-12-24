@@ -1,5 +1,7 @@
 # Docker Deployment Lab
 
+[![checks](https://github.com/cuzzaintit321/docker-deployment-lab/actions/workflows/checks.yml/badge.svg)](https://github.com/cuzzaintit321/docker-deployment-lab/actions/workflows/checks.yml)
+
 ![docker-deployment-lab project banner](docs/docker-deployment-banner.webp)
 
 A three-service operations checklist application: Nginx → Python API → PostgreSQL. Create a check, list the latest 100 records, and resolve an item. 
@@ -7,11 +9,13 @@ A three-service operations checklist application: Nginx → Python API → Postg
 ## Contents
 
 - [Start](#start)
+- [Configuration](#configuration)
 - [Architecture and behavior](#architecture-and-behavior)
 - [Verify the running stack](#verify-the-running-stack)
 - [Failure and recovery exercise](#failure-and-recovery-exercise)
 - [Database dump and restore exercise](#database-dump-and-restore-exercise)
 - [Tests and CI](#tests-and-ci)
+- [Documentation](#documentation)
 - [What this demonstrates](#what-this-demonstrates)
 
 ## Start
@@ -26,6 +30,23 @@ docker compose up --build -d --wait
 ```
 
 Open http://127.0.0.1:8088. Do not commit `.env`; `.gitignore` excludes it. PostgreSQL initializes the schema only on the first startup of its data volume. Changing the password in `.env` alone will not rotate the password in an existing database.
+
+## Configuration
+
+All environment variables are documented in [`.env.example`](.env.example):
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `DB_PASSWORD` | _required_ | PostgreSQL password used at volume initialization and by the API |
+| `DB_NAME` | `operations` | PostgreSQL database name |
+| `DB_USER` | `operations` | PostgreSQL role name |
+| `DB_POOL_MAX_SIZE` | `10` | Maximum `psycopg_pool` connections |
+| `DB_POOL_TIMEOUT` | `3.0` | Connection pool acquisition timeout (seconds) |
+| `APP_PORT` | `8088` | Host loopback port mapped to Nginx |
+| `API_RATE_LIMIT_PER_MIN` | `120` | Per-IP API rate limit per minute (`0` disables) |
+| `API_MAX_CONCURRENT` | `64` | Maximum concurrent in-flight API requests |
+| `ALLOWED_ORIGINS` | _empty_ | Optional comma-separated extra `Origin` allowlist |
+| `LOG_LEVEL` | `INFO` | Python API log verbosity |
 
 ## Architecture and behavior
 
@@ -93,11 +114,19 @@ Stop with `docker compose down`; records remain in the named volume. Avoid `down
 
 ```bash
 python3 -m unittest discover -s tests -v
+node --check app/app.js
 ```
 
-Five HTTP tests run with an in-memory test double, covering create/list/resolve, malformed inputs, size limits, missing routes/items, and liveness versus readiness during a simulated database outage. They do not exercise the PostgreSQL driver, SQL schema, Nginx, or Docker networking.
+Nineteen automated unit tests run with an in-memory store and mocked `psycopg` modules, covering create/list/resolve, malformed JSON (`NaN`/`Infinity`, control characters, oversized payloads), HTTP framing/methods, security headers, `Origin`/`Sec-Fetch-Site` protections, rate limiting, `PostgresStore` query/error masking, CSP/Compose invariants, and liveness versus readiness during a simulated database outage.
 
-The GitHub Actions workflow additionally builds the Compose stack, waits for readiness, and runs the real HTTP smoke test. The [Compose integration run](https://github.com/cuzzaintit321/docker-deployment-lab/actions/runs/49401435453) passed against a disposable database. Repeat the smoke test on the intended deployment host. The dependency is pinned, but base images are floating tags, not digest-pinned production builds.
+The GitHub Actions [`checks`](.github/workflows/checks.yml) workflow runs `ruff`, `bandit`, `pip-audit`, `node --check`, the 19 unit tests, and a full Docker Compose build + `smoke_test.py` run against a disposable PostgreSQL container. Base images use versioned tags (`python:3.12-slim`, `postgres:16-alpine`, `nginxinc/nginx-unprivileged:1.27-alpine`).
+
+## Documentation
+
+- [Architecture Overview](docs/ARCHITECTURE.md)
+- [Security Policy](SECURITY.md)
+- [Contributing Guidelines](CONTRIBUTING.md)
+- [Changelog](CHANGELOG.md)
 
 ## What this demonstrates
 
