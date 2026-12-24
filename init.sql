@@ -4,3 +4,5 @@ CREATE TABLE IF NOT EXISTS checks (
     status VARCHAR(16) NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'resolved')),
     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE INDEX IF NOT EXISTS idx_checks_status_id ON checks (status, id DESC);
